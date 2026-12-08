@@ -17,8 +17,22 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
 
+    def end_headers(self):
+        # always fetch fresh files while previewing, so edits show on a normal refresh
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def send_head(self):
         path = self.translate_path(self.path)
+        clean = self.path.split('?')[0].split('#')[0]
+
+        # /contact/ -> /contact (the live site's 404 page does the same in the browser)
+        if clean != '/' and clean.endswith('/') and not os.path.isdir(path) \
+                and os.path.isfile(path.rstrip('/') + '.html'):
+            self.send_response(301)
+            self.send_header('Location', clean.rstrip('/') + self.path[len(clean):])
+            self.end_headers()
+            return None
 
         if not os.path.exists(path) and os.path.isfile(path + '.html'):
             self.path = self.path.split('?')[0].split('#')[0] + '.html'

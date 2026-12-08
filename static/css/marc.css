@@ -2185,3 +2185,106 @@ img.media {
 .loader .pookalam .ring {
   animation: none;
 }
+
+/*---------------------------------------
+  CURRENT SAMITHI (portrait cards, centred rows)
+-----------------------------------------*/
+.people-center {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.people-center>.person {
+  width: min(100%, 260px);
+}
+
+.people-center+.people-center {
+  margin-top: 20px;
+}
+
+/* 3 / 4 / 3 rows like the Samithi poster, with the President larger in the middle */
+.people-center {
+  gap: 20px;
+}
+
+.people-center>.person {
+  width: min(100%, 258px);
+}
+
+/* side cards share one height and sit lower, so the President stands out above them */
+.people-top {
+  align-items: stretch;
+}
+
+.people-top>.person:not(.person-lead) {
+  margin-top: 44px;
+}
+
+.people-center>.person-lead {
+  width: min(100%, 320px);
+  border: 2px solid var(--gold);
+}
+
+.person-lead h3 {
+  font-size: 1.45rem;
+}
+
+.person-lead .role {
+  background: var(--grad);
+  color: #fff;
+}
+
+/* when the first row can no longer fit three cards, put the President first and drop the offset */
+@media (max-width: 920px) {
+  .people-top>.person-lead {
+    order: -1;
+  }
+
+  .people-top>.person:not(.person-lead) {
+    margin-top: 0;
+  }
+}
+
+/* tighter spacing where two sections follow each other closely */
+.section.pb-sm {
+  padding-bottom: clamp(36px, 4.5vw, 56px);
+}
+
+.section.pt-sm {
+  padding-top: clamp(44px, 5vw, 64px);
+}
+
+/* sponsors: equal cards in one centred row (wraps on smaller screens) */
+.sponsors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sponsors>.sponsor {
+  flex: 0 1 calc((100% - 4 * 16px) / 5);
+  min-width: 190px;
+}
+
+/* every logo sits on the same dark green card; some logos have white lettering */
+.sponsors>.sponsor {
+  border: 0;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(240, 118, 43, .22), transparent 70%),
+    var(--green-deep);
+  box-shadow: var(--shadow-sm);
+}
+
+.sponsors>.sponsor img {
+  max-height: 88px;
+}
+
+@media (max-width: 520px) {
+  .sponsors>.sponsor {
+    flex-basis: calc((100% - 16px) / 2);
+    min-width: 0;
+    height: 120px;
+    padding: 16px;
+  }
+}

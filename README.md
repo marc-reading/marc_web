@@ -86,7 +86,8 @@ hide booking buttons once the event has passed.
 ```text
 /
 ├── index.html                    # Home page
-├── about.html                    # Our Story, current Samithi, Samithi history
+├── about.html                    # Our Story + current MARC Samithi (2026–27)
+├── samithi-history.html          # Previous Samithi committees (2025–2026)
 ├── events.html                   # All events with Upcoming / Past filter
 ├── badminton-detail.html         # MARC Open Badminton Tournament
 ├── entrepreneurship-detail.html  # Inspire Entrepreneurship
@@ -105,7 +106,8 @@ hide booking buttons once the event has passed.
 │   └── images/
 │       ├── hero/                 # Web-sized page banners
 │       ├── photos/               # "Kerala roots, Reading home" tiles
-│       ├── members/              # Samithi member photos
+│       ├── members/              # Samithi 2025–2026 photos
+│       ├── MARC-Samithi-26-27/   # Samithi 2026–27 photos
 │       ├── sponsors/
 │       └── events/               # Event images, speakers, gallery thumbs
 ├── old-design/                   # Archived previous design (see its README)
