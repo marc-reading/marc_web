@@ -42,6 +42,16 @@
     <link href="/static/css/marc.css" rel="stylesheet">
 
     <script>document.documentElement.className = 'js';</script>
+
+    <!-- GitHub Pages serves /contact but not /contact/, so retry once without the trailing slash -->
+    <script>
+        (function () {
+            var path = location.pathname;
+            if (path.length > 1 && path.slice(-1) === '/') {
+                location.replace(path.replace(/\/+$/, '') + location.search + location.hash);
+            }
+        })();
+    </script>
 </head>
 
 <body>
